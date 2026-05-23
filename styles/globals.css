@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Neutral background + strong brand accent */
+    --background: 210 100% 97%;       /* ✅ light bluish-gray background */
+    --foreground: 220 15% 15%;       /* dark slate */
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+
+    --primary: 221 83% 53%;          /* blue (brand accent) */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;        /* soft gray */
+    --secondary-foreground: 220 15% 15%;
+
+    --accent: 340 82% 52%;           /* pink accent */
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 10% 40%;
+
+    --border: 220 13% 85%;
+    --input: 220 13% 85%;
+    --ring: 221 83% 53%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;        /* ✅ darker neutral background */
+    --foreground: 0 0% 98%;          /* near white */
+
+    --card: 220 20% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 221 83% 65%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 0 0% 98%;
+
+    --accent: 340 82% 65%;
+    --accent-foreground: 220 20% 10%;
+
+    --muted: 220 15% 22%;
+    --muted-foreground: 220 10% 70%;
+
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 221 83% 65%;
+  }
+
+  body {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+  }
+}
+
+@layer components {
+  /* Primary Button */
+  .btn {
+    @apply px-6 py-3 rounded-full font-semibold shadow-sm transition-all duration-200;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .btn:hover {
+    background: hsl(221 83% 46%);
+    @apply shadow-md scale-[1.03]; /* subtle lift effect */
+  }
+
+  /* Secondary Button */
+  .btn-secondary {
+    @apply px-6 py-3 rounded-full font-medium border shadow-sm transition-all duration-200;
+    background: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+    border-color: hsl(var(--border));
+  }
+
+  .btn-secondary:hover {
+    @apply shadow-md scale-[1.02];
+  }
+
+  /* Accent Button */
+  .btn-accent {
+    @apply px-6 py-3 rounded-full font-medium shadow-sm transition-all duration-200;
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+
+  .btn-accent:hover {
+    @apply shadow-md scale-[1.02];
+  }
+
+  /* Card */
+  .card {
+    @apply p-6 rounded-2xl border shadow-md transition-all duration-200;
+    background: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+    border-color: hsl(var(--border));
+  }
+
+  .card:hover {
+    @apply shadow-lg;
+  }
+}
